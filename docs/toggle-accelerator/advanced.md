@@ -107,29 +107,30 @@ When an avatar includes modular assets with their own animator controllers (such
 At the top of the Toggle Accelerator inspector, you can choose between the following **Build Modes**:
 
 1. **Toggle Accelerator On Build (Standalone):**
-   - Non-destructively generates animator layers, clips, parameters, and expression menus automatically when you upload or test your avatar.
-   - Requires no external third-party avatar frameworks.
-2. **Modular Avatar On Build:**
+   - The default build mode. Non-destructively generates animator layers, clips, parameters, expression menus, and native `DEL` mesh deletions automatically when you upload or test your avatar.
+   - Requires only the **VRChat Avatar SDK** and **NDMF** — no Modular Avatar or VRCFury needed.
+2. **Modular Avatar On Build:** *(requires Modular Avatar)*
    - Generates native Modular Avatar components at build time so your toggles integrate directly into a Modular Avatar pipeline.
-3. **VRCFury On Build:**
+3. **VRCFury On Build:** *(requires VRCFury)*
    - Generates native VRCFury components non-destructively at build time.
-4. **Instant Modes (VRCFury Instant / Modular Avatar Instant):**
+4. **Instant Modes (VRCFury Instant / Modular Avatar Instant):** *(requires the matching framework)*
    - Converts Toggle Accelerator into native VRCFury or Modular Avatar components directly on your avatar in the hierarchy. This turns Toggle Accelerator into an instant toggle generator for MA or VRCFury users.
 5. **Disabled (Select Tool):**
-   - Completely disables this specific Toggle Accelerator component on the GameObject (without affecting other components or tools), useful for testing and debugging.
+   - Disables that specific Toggle Accelerator component on the GameObject (without affecting other components or tools), useful for testing and debugging.
 
 ---
 
-## Inspector Footer Tools
+## Inspector Footer Tools & Diagnostics
 
-The footer of the Toggle Accelerator inspector provides convenient tools for testing and customization:
+The footer of the Toggle Accelerator inspector provides built-in diagnostics, menu tools, and testing utilities:
 
-- **Quick Build:** Builds an editor test copy near-instantly by running core build hooks while stripping external third-party tools and optimizers. This speeds up build preprocessing by roughly 4 times, allowing you to quickly inspect the generated avatar hierarchy and components in the editor before an actual upload.
+- **Show Debug / Hide Debug:** Runs live automatic validation across all Toggle Accelerator groups and avatar setup (detecting parameter collisions, invalid targets, VRCFury bone-freeze conflicts, empty assets, etc.) with one-click auto-fix suggestions.
+- **Quick Build:** Builds an editor test copy near-instantly by keeping Unity, VRChat SDK, NDMF, Modular Avatar, VRCFury, and Toggle Accelerator while stripping third-party optimizers. This speeds up build preprocessing by roughly 4 times so you can inspect the generated avatar hierarchy right away.
 - **Full Build:** Builds a complete editor test copy with all pipeline components and external optimizers running in full.
 - **Testing in Play Mode:** To test animated toggles and radial menus interactively with Gesture Manager or EmoteBox, enter Unity **Play Mode**. When finished, you can remove the test copy and re-enable your original avatar.
-- **Hide Preview / Show Preview:** Toggles live scene preview globally across the entire avatar (preview is enabled by default).
-- **Show Convert / Hide Convert:** Scans the avatar for existing VRCFury and Modular Avatar toggles and lets you convert them into Toggle Accelerator groups with one click.
-- **Show Menu / Hide Menu:** Opens the built-in Expressions Menu visualizer tree to inspect folder structures, page capacities, and the 8-item menu limit.
+- **Hide Preview / Show Preview:** Toggles live NDMF scene preview globally across the entire avatar (preview is enabled by default).
+- **Show Convert / Hide Convert:** Scans the avatar for existing VRCFury and Modular Avatar toggles (when installed) and lets you convert them into Toggle Accelerator groups with one click.
+- **Show Menu / Hide Menu:** Opens the interactive **Expressions Menu Visualizer** to inspect folder structures, page capacities, and the 8-item menu limit. Directly inside the visualizer, you can **drag-and-drop or rename** external VRChat, VRCFury, and Modular Avatar menu items (powered by **Menu Renamer**) and **merge duplicate submenus** (powered by **Submenu Merger**).
 - **Color:** Opens the Toggle Accelerator color picker to customize rich-text menu label colors.
 - **Layer Opti:** One-click button to toggle Layer Optimizer on or off.
 - **Param Opti:** Opens the Parameter Optimization Hub panel to configure dynamic bit-widths, multiplexed compression, and parameter exclusions.

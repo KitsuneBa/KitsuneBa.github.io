@@ -1,13 +1,16 @@
 ---
 sidebar_label: FAQ & Troubleshooting
+toc_max_heading_level: 2
 ---
 
 # Frequently Asked Questions
 
-### Do I need VRCFury or Modular Avatar installed to use Toggle Accelerator?
-Yes, VRCFury and Modular Avatar should be present in your Unity project so that all direct integration assemblies compile cleanly.
+## General & Requirements
 
-However, you are never locked into using them: Toggle Accelerator can build and run completely in its own native **Standalone** build mode without routing through either framework.
+### Do I need VRCFury or Modular Avatar installed to use Toggle Accelerator?
+No. **Modular Avatar and VRCFury are completely optional.**
+
+Toggle Accelerator only requires the **VRChat Avatar SDK** and **NDMF** (`>= 1.15.0`). It defaults to **Toggle Accelerator On Build (Standalone)**, handling layers, clips, parameters, menus, gating, world freeze, live preview, and native `DEL` mesh polygon deletion on its own. Modular Avatar and VRCFury integrations only light up if you choose to install them.
 
 ---
 
@@ -19,9 +22,35 @@ Your original Animator Controllers, Expression Parameters, Expression Menus, and
 ---
 
 ### What does "Disabled (Select Tool)" do?
-Selecting **Disabled (Select Tool)** in the build mode dropdown completely disables that specific Toggle Accelerator component on the GameObject. It does not affect other components or the rest of the project, making it ideal for debugging and testing.
+Selecting **Disabled (Select Tool)** in the build mode dropdown disables that specific Toggle Accelerator component on the GameObject. It does not affect other components or the rest of the project, making it ideal for debugging and testing.
 
 ---
+
+## Building & Testing
+
+### How do I test my toggles live in the Scene view?
+Live preview is enabled automatically in the Unity Scene view:
+- **Testing States:** Click the **Default** button on any group card. This flips its default state and immediately updates your avatar in the Scene view so you can test how clothes, props, and blendshapes look.
+- **Preview Button:** The **Preview** button located inside the Options arrow (`▶`) is enabled by default. Clicking it turns preview **OFF** for that group if you want to inspect default meshes without preview overrides.
+- **Global Preview:** You can also click **Hide Preview** in the inspector footer to toggle previewing globally across the entire avatar.
+
+---
+
+### How do I test my avatar before uploading?
+- **Interactive Menu Testing:** To test toggles and radial menus interactively with Gesture Manager or EmoteBox, enter Unity **Play Mode**.
+- **Editor Test Builds (Quick Build & Full Build):** Quick Build and Full Build are editor tests that allow you to inspect your avatar directly in the editor without entering Play Mode.
+  - **Quick Build:** Strips third-party optimizers (keeping Unity, VRChat, NDMF, VRCFury, Modular Avatar, and Toggle Accelerator), speeding up build preprocessing by roughly 4 times.
+  - **Full Build:** Runs all tools and external optimizers in full.
+  - Both options create an editor test copy and disable the original avatar. When testing is finished, you can remove the clone and re-enable your avatar.
+
+---
+
+### How can I inspect errors or fix broken setups?
+Click **Show Debug** in the inspector footer to run automatic diagnostics across all toggle groups, parameter allocations, invalid targets, and build mode conflicts, complete with one-click auto-fix buttons.
+
+---
+
+## Toggle Features & Gating
 
 ### What happens when I drag a GameObject into a group's target list?
 When you drag an object in, Toggle Accelerator inspects whether the object is currently active or inactive in the scene:
@@ -32,27 +61,9 @@ You can click the green/red **ON/OFF** button next to any target at any time to 
 
 ---
 
-### How do I test my toggles live in the Scene view?
-Live preview is enabled automatically in the Unity Scene view:
-- **Testing States:** Click the **Default** button on any group card. This flips its default state and immediately updates your avatar in the Scene view so you can test how clothes, props, and blendshapes look.
-- **Preview Button:** The **Preview** button located inside the extra controls dropdown (`▶`) is enabled by default. Clicking it turns preview **OFF** for that group if you want to inspect default meshes without preview overrides.
-- **Global Preview:** You can also click **Hide Preview** in the inspector footer to toggle previewing globally across the entire avatar.
-
----
-
-### How do I test my avatar before uploading?
-- **Interactive Menu Testing:** To test toggles and radial menus interactively with Gesture Manager or EmoteBox, enter Unity **Play Mode**.
-- **Editor Test Builds (Quick Build & Full Build):** Quick Build and Full Build are editor tests that allow you to inspect your avatar directly in the editor without entering Play Mode.
-  - **Quick Build:** Strips external third-party tools and optimizers (keeping Unity, VRChat, VRCFury, Modular Avatar, and Toggle Accelerator), speeding up build preprocessing by roughly 4 times.
-  - **Full Build:** Runs all tools and external optimizers in full.
-  - Both options create an editor test copy and disable the original avatar. When testing is finished, you can remove the clone and re-enable your avatar.
-
----
-
-### How do I place a toggle inside a submenu or nested folder?
-Simply type forward slashes `/` directly into the **Toggle Name** field.
-
-For example, entering `Clothing/Tops/Hoodie` will automatically create a `Clothing` menu, create a `Tops` submenu inside it, and place the `Hoodie` toggle inside. You can also assign custom folder icons directly from the inspector.
+### How do I place, reorder, or rename items in submenus?
+- **Create Nested Folders:** Type forward slashes `/` directly into the **Toggle Name** field (for example, `Clothing/Tops/Hoodie`). You can also assign custom folder icons directly from the inspector.
+- **Menu Visualizer & Renamer:** Click **Show Menu** in the footer to open the interactive menu tree, where you can drag-and-drop to rearrange items, rename external VRChat/VRCFury/MA menu items via **Menu Renamer**, and merge duplicate submenus via **Submenu Merger**.
 
 ---
 
@@ -72,10 +83,10 @@ In any group's **Value** field, you can append `+Bits` to override the network b
 
 ---
 
-### What does the "Ungroup" button do?
-Toggle Accelerator supports multi-drop: you can drop several GameObjects into a group's target list at once.
-
-If you want each object to have its own separate toggle button in your radial menu instead of sharing one group, click the arrow button (`▶`) and choose **Ungroup**. Toggle Accelerator immediately splits the multi-object group into individual, standalone toggle groups.
+### What do the "Clone" and "Ungroup" buttons do?
+Toggle Accelerator supports multi-drop: you can drop several GameObjects into a group's target list at once. Under the Actions arrow (`▶`):
+- **Clone:** Creates an exact copy of the toggle group directly below the original.
+- **Ungroup:** Splits a multi-object group into individual toggle groups (one per object).
 
 ---
 
@@ -92,21 +103,23 @@ Trigger mode (labeled **Trigger** in the optimize mode dropdown) allows an objec
 ### What does the "Friend" option do?
 Enabling **Friend** restricts the toggle so it is only visible to you and players on your VRChat friends list via `IsOnFriendsList`. Remote strangers see the avatar's default resting state.
 
-The bypass option allows completely skipping that security restriction when desired. This feature is recommended for toggles considered risky to use around strangers.
+When you enable **Friend**, Toggle Accelerator automatically creates a `ToggleAccelerator_Friend_Bypass` toggle group so you can override that restriction when desired. This feature is recommended for toggles considered risky to use around strangers.
 
 ---
 
 ### What does Bake mode do and when should I use it?
-When a group's optimize mode is set to **Bake**, Toggle Accelerator applies the group's target changes (GameObjects, BlendShapes, DEL mesh stripping, material swaps, and shader properties) directly to the avatar clone at build time.
+When a group's optimize mode is set to **Bake**, Toggle Accelerator applies the group's target changes (GameObjects, BlendShapes, `DEL` mesh stripping, material swaps, and shader properties) directly to the avatar clone at build time.
 
 Baked groups generate **0 animator layers, 0 parameters, 0 clips, and 0 menu items**, completely eliminating runtime overhead without modifying your original avatar. Use Bake for permanent body shapes, default clothing setups, or static props.
 
 ---
 
 ### How does Smooth mode work?
-Smooth mode runs completely automatically. It is generated in BlendTrees using internal smoothing math to blend transitions slowly instead of instantly switching. You do not need to create or edit keyframes; simply select your desired smoothing mode and enter a smooth value.
+Smooth mode runs completely automatically in BlendTrees using internal smoothing logic instead of manual keyframes. Select a mode from the Smooth dropdown (`Off`, `Smooth Linear`, `Smooth Exponential`, `Bounce Linear`, `Bounce Exponential`, or `Delay`) and enter your damping value (`lSmooth`, `eSmooth`, `lBounce`, `eBounce`) or `Sec On` / `Sec Off` durations (`Delay`). Standalone and Modular Avatar modes cap smooth values at `1.0`, while VRCFury allows higher values.
 
 ---
+
+## Optimization & Conversion
 
 ### What is the difference between Relative (`RE`) and Absolute (`AB`) path mode?
 - **AB (Absolute):** Binds animation paths starting from the avatar descriptor root. Best for base avatar elements (body, head, default clothing).

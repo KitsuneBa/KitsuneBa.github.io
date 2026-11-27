@@ -22,8 +22,9 @@ It highlights newly imported, moved, and deleted files so you never lose track o
 ## Key Features
 
 - **Project Window Overlays:** Highlights newly imported files and their parent folder chain so you can trace files from `Assets/` down to the exact asset.
-- **Native Folder Painter:** Style folders with background tints, accent stripes, custom icons, and tag badges directly in Unity.
-- **Context Menu Presets:** Right-click folders in the Project window to instantly apply colors like Purple, Red, Orange, Lime, Cyan, or Rose.
-- **Click-to-Ping Navigation:** Click any item row or its Ping button in the File Highlighter window to locate and select the folder or file in the Project window.
-- **Hover-to-Pause Timer:** Hovering the mouse over the File Highlighter window pauses the fade-out timer so highlights stay active while you inspect them.
+- **Persistent Activity History:** Tracks file additions, moves, and deletions in `ProjectSettings/KitsuneBa_FileHighlighter_History.json` (up to `100` entries by default, configurable or `0 = Off`) with `All` / `Add` / `Del` filters and `[Missing]` indicators.
+- **Native Folder Painter:** Style folders with background tints, accent stripes, custom icons, and text badges directly in Unity. Folder colors save to `ProjectSettings/KitsuneBa_FolderPainter.json` so teams can commit them to Git.
+- **Context Menu Presets & Custom Styling:** Right-click folders in the Project window to apply any of **12 signature presets** (`Purple (Signature)`, `Red`, `Orange`, `Yellow`, `Lime`, `Green`, `Cyan`, `Sky Blue`, `Royal Blue`, `Pink`, `Rose`, `Silver`), choose **Custom Color...**, **Set Badge...**, **Toggle Subfolder Inheritance**, or **Remove Color**.
+- **Click-to-Ping Navigation:** Click any item row or its **Ping** / **Explorer** button in the File Highlighter window to locate the asset in Unity or Windows File Explorer.
+- **Hover-to-Pause & Auto-Shrink Bar:** Hovering over the File Highlighter window pauses fade-out timers; when empty and unfocused, floating windows automatically compact into a minimal idle bar (`No recent file activity.`).
 - **Subfolder Inheritance:** Choose whether subfolders automatically inherit their parent folder color or keep their own distinct styling.

@@ -19,7 +19,7 @@ sidebar_label: Overview & Usage
 
 ## Key Features
 
-- **Zero Interruption:** Backups trigger instantaneously when you press `Ctrl + S`, with no editor freezes while you are posing an avatar or editing hierarchies.
+- **Zero Interruption:** Backups trigger instantaneously when you save a modified scene (`scene.isDirty`), with no editor freezes while you pose an avatar or edit hierarchies. Pressing `Ctrl + S` on an unchanged scene won't create duplicate backups.
 - **Smart Cooldown Timer:** Prevents disk clutter if you press `Ctrl + S` multiple times in short succession.
 - **Structured Hierarchy:** Backups are organized cleanly by **Project Name**, **Scene Name**, and **Date**.
-- **Live Action Log:** Review recent backups and cooldown notifications directly in the tool window.
+- **Live Action Log:** Review up to 50 recent backup events and cooldown notifications directly in the tool window.

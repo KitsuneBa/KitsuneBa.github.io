@@ -43,12 +43,23 @@ ol {
 /* Navbar styling */
 .navbar {
   border-bottom: 1px solid var(--ifm-color-emphasis-200);
-  backdrop-filter: blur(12px);
+}
+
+@media (min-width: 997px) {
+  .navbar {
+    backdrop-filter: blur(12px);
+  }
 }
 
 [data-theme='dark'] .navbar {
-  background-color: rgba(15, 17, 21, 0.88);
+  background-color: rgba(15, 17, 21, 0.96);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 997px) {
+  [data-theme='dark'] .navbar {
+    background-color: rgba(15, 17, 21, 0.88);
+  }
 }
 
 .navbar__brand {
@@ -135,12 +146,21 @@ ol {
 
 /* Navbar Creator & Social Icon Links */
 .header-icon-link {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.35rem 0.5rem !important;
   color: var(--ifm-navbar-link-color);
   transition: color 0.15s ease, transform 0.15s ease;
+}
+
+@media (max-width: 996px) {
+  .navbar__items--right .header-icon-link {
+    display: none !important;
+  }
+  .menu__list .header-icon-link {
+    display: inline-flex !important;
+  }
 }
 
 .header-icon-link:hover {

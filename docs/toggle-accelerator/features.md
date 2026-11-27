@@ -30,14 +30,18 @@ Each Toggle Group card provides an intuitive row of controls:
   - **aOptimizer (Asset Optimizer):** Consolidates external modular asset controllers into sub-state machines.
   - **Off:** Standard individual 2-state animator layers.
 
-### Extra Controls Menu (`▶`)
-Click the arrow button (`▶`) on any group card to reveal additional tools:
+### Options & Actions Arrows (`▶`)
+Each group card provides two expandable arrow toggles (`▶`):
 
-- **Smooth:** Opens smooth transition settings (`Smooth Linear`, `Smooth Exponential`, `Bounce Linear`, `Bounce Exponential`, `Delay`), smooth value slider, and independent `Delay On` and `Delay Off` timers. Smooth transitions run completely automatically in BlendTrees without manual keyframing.
-- **Friend:** Restricts the toggle so it is only visible to players on your VRChat friends list via `IsOnFriendsList`. Remote strangers see the avatar's default resting state. An internal bypass option allows completely skipping that security restriction when desired. This is recommended for toggles considered risky to use around strangers.
-- **Preview:** Live preview is enabled by default. Clicking **Preview** turns preview OFF for this specific group if you want to inspect default meshes without preview overrides.
-- **Create:** Adds a single asset directly into Toggle Accelerator (Animation clip, Animator Controller, Expressions Menu, or Expression Parameters), or inserts pre-defined template prefabs that ship with the tool.
-- **Ungroup:** If a group contains multiple dropped objects, clicking **Ungroup** splits each object into its own individual toggle group, speeding up toggle creation.
+- **Options Arrow (`▶`):**
+  - **Optimize:** Expands or reveals optimization controls on the group card.
+  - **Smooth:** Opens smooth transition controls (mode dropdown: `Off`, `Smooth Linear`, `Smooth Exponential`, `Bounce Linear`, `Bounce Exponential`, `Delay` plus inline damping/delay fields). Smooth transitions run automatically in BlendTrees without manual keyframing.
+  - **Friend:** Restricts the toggle so it is only visible to players on your VRChat friends list via `IsOnFriendsList`. Remote strangers see the avatar's default resting state. Enabling **Friend** automatically adds a `ToggleAccelerator_Friend_Bypass` toggle group so you can override the restriction when desired.
+  - **Preview:** Live preview is enabled by default. Clicking **Preview** turns preview OFF for this specific group if you want to inspect default meshes without preview overrides.
+- **Actions Arrow (`▶`):**
+  - **Create:** Generates a new Animation clip, Animator Controller, Expressions Menu, or Expression Parameters asset for the group, or inserts built-in template prefabs (`Accessory/`, `Colors/`, `Effects/`, `Outfit parts/`).
+  - **Clone:** Creates an exact duplicate of the toggle group directly below it.
+  - **Ungroup:** If a group contains multiple dropped objects, clicking **Ungroup** splits each object into its own individual toggle group, speeding up toggle creation.
 
 ---
 
@@ -66,7 +70,7 @@ The primary toggle mode combines GameObject activation, local Transform movement
 Controls any BlendShape on a `SkinnedMeshRenderer` with a target weight slider (`0` to `100`):
 
 - **Target Weight:** Adjust the target blendshape weight applied when the toggle is active.
-- **Mesh Deletion (`DEL`):** Set the weight to `DEL` (or enter `-1`). At build time, Toggle Accelerator permanently strips the vertices affected by that blendshape whenever the clothing or prop is active. This eliminates body clipping beneath clothes and saves vertex processing without modifying your source 3D models.
+- **Mesh Deletion (`DEL`):** Set the weight to `DEL` (or enter `-1`). At build time, Toggle Accelerator permanently strips the polygons affected by that blendshape — natively in **Standalone** mode, or via `ModularAvatarShapeChanger` when Modular Avatar is used. This eliminates body clipping beneath clothes and saves vertex processing without modifying your source 3D models.
 
 ### 3. Material Swap (`MS`)
 Swaps an entire material on a specific material slot of any `Renderer`:
@@ -161,10 +165,9 @@ Smooth Mode works completely automatically. It is generated in BlendTrees using 
 - **Bounce Exponential:** Dynamic elastic bounce effect, great for cartoonish pops and bouncy prop reveals.
 - **Delay:** Switches states instantly after a specified delay duration.
 
-### Damping & Timers
-- **Smooth Value Slider (0.0 to 1.0):** Controls the damping speed and responsiveness of the smoothing curve.
-- **Delay On:** Number of seconds to wait before activating the target when turned ON.
-- **Delay Off:** Number of seconds to wait before restoring default resting states when turned OFF.
+### Smoothing & Timing Controls
+- **Mode Dropdown & Inline Value Field:** Choose a smoothing mode from the dropdown; an inline numeric field updates dynamically to match (`lSmooth`, `eSmooth`, `lBounce`, or `eBounce`). In **Standalone** and **Modular Avatar** modes, smooth values are clamped up to `1.0`, whereas **VRCFury** mode allows higher transition durations above `1.0` second.
+- **Delay (`Delay ↑... ↓...` with `Sec On` / `Sec Off`):** Specify independent seconds to wait before activating when turned ON (`Sec On`) and before restoring resting states when turned OFF (`Sec Off`).
 
 ---
 

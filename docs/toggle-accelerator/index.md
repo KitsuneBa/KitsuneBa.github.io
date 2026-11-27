@@ -15,7 +15,7 @@ Instead of manually creating animation clips, setting up animator layers, wiring
 Setting up a toggle takes just a few clicks:
 
 1. **Add the Component:** Select your avatar root (or any clothing or prop object in your avatar hierarchy), click **Add Component**, and choose **KitsuneBa -> Toggle Accelerator**.
-2. **Create a Toggle Group:** Click **Add Toggle Group** at the bottom of the inspector.
+2. **Create a Toggle Group:** Click **Drop Objects Here, or Click to Add the Group** at the bottom of the inspector (or drag objects/clips directly onto that bar).
 3. **Name Your Toggle:** In the **Toggle Name** field, type the name that will appear in your VRChat radial menu (for example, Glasses or Hat).
 4. **Assign Your Target:** Drag the GameObject you want to toggle into the group's target list. Toggle Accelerator automatically selects **Toggle (TG)** mode and inspects the object's current state in the scene:
    - If the object is currently active in the scene, the target sets to turn it **OFF**.
@@ -26,7 +26,7 @@ Setting up a toggle takes just a few clicks:
    - **Interactive Menu Testing:** To test your toggles and radial menus interactively with Gesture Manager or EmoteBox, enter Unity **Play Mode**.
    - **Editor Test Copy:** You can click **Quick Build** in the footer to build a test copy directly in the editor in seconds, bypassing heavy external optimizers so you can inspect the generated avatar hierarchy and components before uploading.
 
-When you upload your avatar or enter Play Mode, Toggle Accelerator automatically generates all required Animator layers, transitions, clips, parameters, and expression menu entries non-destructively.
+When you upload your avatar or enter Play Mode, Toggle Accelerator automatically generates all required Animator layers, transitions, clips, parameters, and expression menu entries non-destructively — requiring only the **VRChat Avatar SDK** and **NDMF** (Modular Avatar and VRCFury are completely optional).
 
 ---
 
@@ -51,25 +51,28 @@ Every toggle group features a built-in color picker next to its name field. Choo
 
 ---
 
-## Multi-Drop & The Ungroup Button
+## Multi-Drop, Clone & Ungroup
 
 Toggle Accelerator is designed for fast batch setup:
 
 1. **Multi-Object Drop:** You can drag multiple GameObjects at once into the targets drop area of a single toggle group (for example, selecting several accessories or outfit parts in your hierarchy and dropping them together).
-2. **Ungroup:** If you want each dropped item to have its own individual toggle in your menu instead of sharing one button, click the arrow button (▶) on the group card and click **Ungroup**.
-3. Toggle Accelerator immediately splits the multi-object group into separate, individual toggle groups for each object, automatically naming each group after its target object and preserving all settings.
+2. **Actions Arrow (`▶`):** Each group card has two arrow buttons:
+   - The **Options Arrow (`▶`)** toggles **Optimize**, **Smooth**, **Friend**, and **Preview**.
+   - The **Actions Arrow (`▶`)** toggles **Create**, **Clone**, and **Ungroup**.
+3. **Clone:** Click **Clone** under the Actions arrow to duplicate an entire toggle group (and all of its targets and settings) directly below the original.
+4. **Ungroup:** If you want each dropped item to have its own individual toggle in your menu instead of sharing one button, click the Actions arrow (`▶`) and click **Ungroup**. Toggle Accelerator immediately splits the multi-object group into separate, individual toggle groups, automatically naming each group after its target object and preserving all settings.
 
 ---
 
 ## The Create Button: Adding Assets & Templates
 
-Inside any Toggle Group, click the arrow button (▶) to reveal extra controls, then click **Create** to open the asset generation menu:
+Inside any Toggle Group, click the Actions arrow (`▶`) to reveal **Create**, then click **Create** to open the asset generation menu:
 
-- **Animation:** Creates a new .anim clip pre-configured for this group's targets and immediately assigns it to the group.
-- **Controller:** Creates a standalone Unity AnimatorController pre-wired with states, default resting states, and transitions for this toggle.
-- **Menu:** Creates a standalone VRCExpressionsMenu asset containing this control.
-- **Parameters:** Creates a standalone VRCExpressionParameters asset containing the synced parameter.
-- **Prefabs:** Inserts pre-defined template prefabs that ship with Toggle Accelerator directly into your avatar hierarchy.
+- **Animation:** Creates a new `.anim` clip pre-configured for this group's targets and immediately assigns it to the group.
+- **Controller:** Creates a standalone Unity `AnimatorController` pre-wired with states, default resting states, and transitions for this toggle.
+- **Menu:** Creates a standalone `VRCExpressionsMenu` asset containing this control.
+- **Parameters:** Creates a standalone `VRCExpressionParameters` asset containing the synced parameter.
+- **Prefabs:** Inserts built-in example template prefabs organized under `Accessory/`, `Colors/`, `Effects/`, and `Outfit parts/` directly into your avatar hierarchy.
 
 Generated assets are placed cleanly in your project so you can inspect, modify, or export them at any time.
 

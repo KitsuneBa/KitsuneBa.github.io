@@ -87,9 +87,9 @@ function ProductCards() {
             </Heading>
           </div>
           <div className={styles.tagRow}>
-            <span className={styles.tag}>Standalone</span>
-            <span className={styles.tag}>Modular Avatar</span>
-            <span className={styles.tag}>VRCFury</span>
+            <span className={styles.tag}>Standalone (NDMF)</span>
+            <span className={styles.tag}>Modular Avatar (Optional)</span>
+            <span className={styles.tag}>VRCFury (Optional)</span>
           </div>
           <p className={styles.cardDescription}>
             Build toggles, exclusive outfit sets, radial puppets, material swaps, and world freezes with smart gating, parameter compression, and zero manual animator wiring.
