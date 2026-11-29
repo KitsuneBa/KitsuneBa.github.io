@@ -53,7 +53,7 @@ Inside each Toggle Group, you can mix and match targets across five versatile mo
 The primary toggle mode combines GameObject activation, local Transform movement, and individual Component toggles into one clean interface:
 
 - **GameObject:** Toggles a target `GameObject` active or inactive in your avatar hierarchy.
-  - **Smart Initial State:** When you drag an object into the targets list, Toggle Accelerator checks if it is currently active in the scene. If it is active, the target sets to turn it **OFF**; if it is inactive, the target sets to turn it **ON**.
+  - **Smart Initial State:** When you drag an object into the targets list, Toggle Accelerator checks if it is currently active in the scene. If it is active, the target sets to turn it **OFF**, and if it is inactive, the target sets to turn it **ON**.
   - **ON/OFF Button:** Click the green/red button next to the object to change its target state at any time. Hold **Alt** while clicking to batch switch all targets in the group.
 - **Transform (TRAN):** Animates local **Position**, **Rotation**, and **Scale** on the target object.
   - Click **TRAN** to open the transform settings.
@@ -70,13 +70,13 @@ The primary toggle mode combines GameObject activation, local Transform movement
 Controls any BlendShape on a `SkinnedMeshRenderer` with a target weight slider (`0` to `100`):
 
 - **Target Weight:** Adjust the target blendshape weight applied when the toggle is active.
-- **Mesh Deletion (`DEL`):** Set the weight to `DEL` (or enter `-1`). At build time, Toggle Accelerator permanently strips the polygons affected by that blendshape — natively in **Standalone** mode, or via `ModularAvatarShapeChanger` when Modular Avatar is used. This eliminates body clipping beneath clothes and saves vertex processing without modifying your source 3D models.
+- **Mesh Deletion (`DEL`):** Set the weight to `DEL` (or enter `-1`). At build time, Toggle Accelerator permanently strips the polygons affected by that blendshape, either natively in **Standalone** mode or via `ModularAvatarShapeChanger` when Modular Avatar is used. This eliminates body clipping beneath clothes and saves vertex processing without modifying your source 3D models.
 
 ### 3. Material Swap (`MS`)
 Swaps an entire material on a specific material slot of any `Renderer`:
 
 - **Material Slot:** Automatically detects how many material slots exist on the renderer and provides a dropdown to pick the slot.
-- **Replacement Material:** Drag in the replacement `Material`. When active, Toggle Accelerator swaps to this material; when inactive, it restores the default resting material.
+- **Replacement Material:** Drag in the replacement `Material`. When active, Toggle Accelerator swaps to this material, and when inactive, it restores the default resting material.
 
 ### 4. Material Property (`MP`)
 Directly animates individual shader properties without needing duplicate materials or full material swaps:
@@ -155,7 +155,7 @@ In traditional setups, this requires dozens of animator states, condition variab
 Toggle Accelerator allows you to apply smooth easing, bouncing, or timed delays to any Toggle Group without manually crafting transition curves:
 
 ### Automated BlendTree Smoothing
-Smooth Mode works completely automatically. It is generated in BlendTrees using internal smoothing logic to blend transitions slowly instead of instantly switching. You do not need to create or edit keyframes; simply choose your mode and enter a smooth value.
+Smooth Mode works completely automatically. It is generated in BlendTrees using internal smoothing logic to blend transitions slowly instead of instantly switching. You do not need to create or edit keyframes. Simply choose your mode and enter a smooth value.
 
 ### Smooth Modes
 - **Off:** Instant switch between states.
@@ -166,7 +166,7 @@ Smooth Mode works completely automatically. It is generated in BlendTrees using 
 - **Delay:** Switches states instantly after a specified delay duration.
 
 ### Smoothing & Timing Controls
-- **Mode Dropdown & Inline Value Field:** Choose a smoothing mode from the dropdown; an inline numeric field updates dynamically to match (`lSmooth`, `eSmooth`, `lBounce`, or `eBounce`). In **Standalone** and **Modular Avatar** modes, smooth values are clamped up to `1.0`, whereas **VRCFury** mode allows higher transition durations above `1.0` second.
+- **Mode Dropdown & Inline Value Field:** Choose a smoothing mode from the dropdown, and an inline numeric field updates dynamically to match (`lSmooth`, `eSmooth`, `lBounce`, or `eBounce`). In **Standalone** and **Modular Avatar** modes, smooth values are clamped up to `1.0`, whereas **VRCFury** mode allows higher transition durations above `1.0` second.
 - **Delay (`Delay ↑... ↓...` with `Sec On` / `Sec Off`):** Specify independent seconds to wait before activating when turned ON (`Sec On`) and before restoring resting states when turned OFF (`Sec Off`).
 
 ---

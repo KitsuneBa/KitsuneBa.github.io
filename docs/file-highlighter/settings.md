@@ -22,7 +22,7 @@ When new files are imported, moved, or removed, the main view lists all active i
 Click **History** in the footer to browse persistent import/delete records saved to `ProjectSettings/KitsuneBa_FileHighlighter_History.json`:
 
 - **Filter Tabs & Search:** Filter by **All**, **Add**, or **Del**, search by path/filename, **Ping** or reveal in **Explorer**, and spot moved/deleted assets marked with **`[Missing]`**.
-- **History Limit:** Configure max stored entries inside Settings (defaults to `100`; set to `0` to turn history recording off).
+- **History Limit:** Configure max stored entries inside Settings (defaults to `100`, or set to `0` to turn history recording off).
 
 ---
 

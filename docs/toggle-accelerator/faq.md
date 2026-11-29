@@ -21,7 +21,7 @@ Your original Animator Controllers, Expression Parameters, Expression Menus, and
 
 ---
 
-### What does "Disabled (Select Tool)" do?
+### What does Disabled (Select Tool) do?
 Selecting **Disabled (Select Tool)** in the build mode dropdown disables that specific Toggle Accelerator component on the GameObject. It does not affect other components or the rest of the project, making it ideal for debugging and testing.
 
 ---
@@ -83,24 +83,24 @@ In any group's **Value** field, you can append `+Bits` to override the network b
 
 ---
 
-### What do the "Clone" and "Ungroup" buttons do?
+### What do the Clone and Ungroup buttons do?
 Toggle Accelerator supports multi-drop: you can drop several GameObjects into a group's target list at once. Under the Actions arrow (`▶`):
 - **Clone:** Creates an exact copy of the toggle group directly below the original.
 - **Ungroup:** Splits a multi-object group into individual toggle groups (one per object).
 
 ---
 
-### How does the "Trigger" mode work?
+### How does Trigger mode work?
 Trigger mode (labeled **Trigger** in the optimize mode dropdown) allows an object's on/off state to automatically drive target actions (such as blendshapes, material swaps, or component toggles).
 
 - Trigger mode only accepts object on/off states.
-- The trigger itself does not create a menu button; it requires another toggle group to turn the trigger object on or off.
+- The trigger itself does not create a menu button. It requires another toggle group to turn the trigger object on or off.
 - *Example:* If your `Top` clothing is toggled off, a Trigger group detects this and automatically unshrinks your torso blendshape.
 - Supports **Any** (any trigger object matches) or **Every** (all trigger objects must match) condition modes.
 
 ---
 
-### What does the "Friend" option do?
+### What does the Friend option do?
 Enabling **Friend** restricts the toggle so it is only visible to you and players on your VRChat friends list via `IsOnFriendsList`. Remote strangers see the avatar's default resting state.
 
 When you enable **Friend**, Toggle Accelerator automatically creates a `ToggleAccelerator_Friend_Bypass` toggle group so you can override that restriction when desired. This feature is recommended for toggles considered risky to use around strangers.
@@ -134,7 +134,7 @@ Smooth mode runs completely automatically in BlendTrees using internal smoothing
 1. Set the group's Optimize Mode to **Asset Optimizer**.
 2. Drag and drop the asset's root GameObject into the drop area.
 3. Define the asset's existing activation parameter name (the specific on/off toggle used by that asset).
-4. On build, Toggle Accelerator excludes inactive sub-state machines, allowing multiple assets to reuse the same controller layers and dramatically reducing layer bloat.
+4. On build, Toggle Accelerator excludes inactive sub-state machines, allowing multiple assets to reuse the same controller layers and significantly reducing layer bloat.
 
 ---
 

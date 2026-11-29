@@ -48,7 +48,7 @@ The **Materials & Textures** tab includes dedicated tools to optimize textures, 
 
 ### 2. Material Cleaner (`Clean Textures` vs. `Clear Properties`)
 - **Clean Textures:** Safely strips orphaned texture references left behind by previous shaders while keeping float/color/vector data intact.
-- **Clear Properties:** Strips all unused serialized textures, floats, vectors, and colors — ideal when cleaning materials for **PC → Mobile** conversions.
+- **Clear Properties:** Strips all unused serialized textures, floats, vectors, and colors, which is ideal when cleaning materials for **PC → Mobile** conversions.
 
 ### 3. Shadow Casting & Distance Fade
 - Batch-configure shadow-casting modes across avatar renderers, and set **lilToon** or **Poiyomi** distance fading and darkness levels (`Slightly Dark`, `Balanced Dark`, `Extra Dark`).

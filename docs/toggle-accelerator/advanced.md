@@ -12,7 +12,7 @@ sidebar_label: Optimizers & Build Pipeline
 
 VRChat limits every avatar to **256 bits** of synced network memory for Expression Parameters. When avatars feature extensive wardrobes, hairstyles, and accessories, parameter memory is quickly exhausted.
 
-Toggle Accelerator includes a comprehensive **Parameter Optimization Hub** featuring three layers of parameter optimization:
+Toggle Accelerator includes a **Parameter Optimization Hub** featuring three layers of parameter optimization:
 
 ### 1. Dynamic Bit-Width Reduction
 - Enabled via the **Lower Synced Parameter Bit-Width on Build** toggle in the Parameter Hub.
@@ -94,7 +94,7 @@ When an avatar includes modular assets with their own animator controllers (such
 1. Set the group's Optimize Mode to **Asset Optimizer**.
 2. Drag and drop your asset root GameObject (such as a wand, prop, or clothing prefab) into the target drop area.
 3. Define the asset's existing activation parameter name (the specific on/off parameter used by the asset to turn on and off).
-4. On build, Toggle Accelerator excludes the inactive sub-state machines, allowing multiple assets to reuse the same controller layers and dramatically reducing layer bloat.
+4. On build, Toggle Accelerator excludes the inactive sub-state machines, allowing multiple assets to reuse the same controller layers and significantly reducing layer bloat.
 
 ### Optimize & Off
 - **Optimize:** Automatically organizes standard 2-state toggles into consolidated layers to balance performance and flexibility.
@@ -108,7 +108,7 @@ At the top of the Toggle Accelerator inspector, you can choose between the follo
 
 1. **Toggle Accelerator On Build (Standalone):**
    - The default build mode. Non-destructively generates animator layers, clips, parameters, expression menus, and native `DEL` mesh deletions automatically when you upload or test your avatar.
-   - Requires only the **VRChat Avatar SDK** and **NDMF** — no Modular Avatar or VRCFury needed.
+   - Requires only the **VRChat Avatar SDK** and **NDMF**, with no Modular Avatar or VRCFury needed.
 2. **Modular Avatar On Build:** *(requires Modular Avatar)*
    - Generates native Modular Avatar components at build time so your toggles integrate directly into a Modular Avatar pipeline.
 3. **VRCFury On Build:** *(requires VRCFury)*

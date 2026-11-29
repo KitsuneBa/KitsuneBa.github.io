@@ -4,9 +4,9 @@ sidebar_label: Overview & Quick Start
 
 # Toggle Accelerator
 
-Toggle Accelerator is a comprehensive, non-destructive Unity workflow for VRChat avatars that makes creating toggles, radial sliders, clothing selectors, material swaps, shader animations, blendshapes, and props effortless.
+Toggle Accelerator is a non-destructive Unity workflow for VRChat avatars that makes it fast to create toggles, radial sliders, clothing selectors, material swaps, shader animations, blendshapes, and props.
 
-Instead of manually creating animation clips, setting up animator layers, wiring transitions, and registering expression parameters by hand, Toggle Accelerator lets you configure everything from a single inspector. It adapts to your preferred pipeline: run completely Standalone, integrate seamlessly with Modular Avatar or VRCFury on build, convert instantly to MA/VRCFury components, or bake states directly into your avatar.
+Instead of manually creating animation clips, setting up animator layers, wiring transitions, and registering expression parameters by hand, Toggle Accelerator lets you configure everything from a single inspector. It adapts to your preferred pipeline: run completely Standalone, integrate directly with Modular Avatar or VRCFury on build, convert instantly to MA/VRCFury components, or bake states directly into your avatar.
 
 ---
 
@@ -26,7 +26,7 @@ Setting up a toggle takes just a few clicks:
    - **Interactive Menu Testing:** To test your toggles and radial menus interactively with Gesture Manager or EmoteBox, enter Unity **Play Mode**.
    - **Editor Test Copy:** You can click **Quick Build** in the footer to build a test copy directly in the editor in seconds, bypassing heavy external optimizers so you can inspect the generated avatar hierarchy and components before uploading.
 
-When you upload your avatar or enter Play Mode, Toggle Accelerator automatically generates all required Animator layers, transitions, clips, parameters, and expression menu entries non-destructively — requiring only the **VRChat Avatar SDK** and **NDMF** (Modular Avatar and VRCFury are completely optional).
+When you upload your avatar or enter Play Mode, Toggle Accelerator automatically generates all required Animator layers, transitions, clips, parameters, and expression menu entries non-destructively, requiring only the **VRChat Avatar SDK** and **NDMF** (Modular Avatar and VRCFury are completely optional).
 
 ---
 
@@ -108,7 +108,7 @@ Toggle Accelerator features built-in, real-time Scene view previewing:
 
 - **Live Preview is Enabled by Default:** You do not need to enter Play Mode to see how toggles look.
 - **Testing with the Default Button:** Clicking the **Default** button on any group card flips its default state and immediately updates the avatar in the Scene view live.
-- **Disabling Group Preview:** Every group has a **Preview** button inside the extra controls dropdown (▶). Because preview is enabled by default, clicking **Preview** will turn preview OFF for that specific group if you want to inspect resting meshes without active preview overrides.
+- **Disabling Group Preview:** Every group has a **Preview** button inside the Options arrow (`▶`). Because preview is enabled by default, clicking **Preview** will turn preview OFF for that specific group if you want to inspect resting meshes without active preview overrides.
 - **Global Preview Toggle:** You can also click **Hide Preview** (or **Show Preview**) in the inspector footer to toggle previewing globally across the entire avatar.
 - **Gating Support in Preview:** Live preview fully evaluates **Gating** rules in real time. If activating an outfit is set to suppress an accessory, toggling Default on the outfit will hide the accessory in the Scene view automatically.
 - All preview overrides are non-destructive and cleaned up automatically before building or entering Play Mode.

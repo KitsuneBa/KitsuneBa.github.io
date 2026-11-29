@@ -67,4 +67,4 @@ All tools are built and tested for modern VRChat avatar creation setups:
 
 - **Unity:** `6000.0.67f1` (Unity 6)
 - **VRChat Avatar SDK:** `3.10.6` and newer
-- **Frameworks:** **Toggle Accelerator** requires only the **VRChat Avatar SDK** and **NDMF** (`>= 1.15.0`) — **Modular Avatar** and **VRCFury** are completely optional. **Optimization Helper**, **File Highlighter**, and **Auto Backup** work directly without Modular Avatar, VRCFury, or NDMF (Optimization Helper optionally inspects their build passes if installed).
+- **Frameworks:** **Toggle Accelerator** requires only the **VRChat Avatar SDK** and **NDMF** (`>= 1.15.0`), while **Modular Avatar** and **VRCFury** are completely optional. **Optimization Helper**, **File Highlighter**, and **Auto Backup** work directly without Modular Avatar, VRCFury, or NDMF (Optimization Helper optionally inspects their build passes if installed).
